@@ -1,0 +1,27 @@
+<button class="chat-launcher" id="chatLauncher" aria-label="Open field guide chat">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 11.5a8.4 8.4 0 01-8.9 8.4 8.6 8.6 0 01-3.4-.7L3 21l1.9-5a8.3 8.3 0 01-.9-3.8A8.4 8.4 0 0112.9 3.3 8.5 8.5 0 0121 11.5z"/></svg>
+</button>
+
+<div class="chat-panel" id="chatPanel">
+  <div class="chat-head">
+    <div>
+      <div class="title">Field Guide</div>
+      <div class="sub">ASK ABOUT CAUSE, CURE &amp; CARE</div>
+    </div>
+    <button id="chatClose" aria-label="Close chat">✕</button>
+  </div>
+  <div class="chat-body" id="chatBody">
+    <div class="chat-msg bot"><span class="tag">Field Guide</span>Hello — I know the cause, cure, and care routine for everything in the index. Ask me about a disease, or say "list" to see what I cover.</div>
+  </div>
+  <div class="chat-suggests" id="chatSuggests">
+    <button type="button" class="chip" data-q="list diseases">list diseases</button>
+    <button type="button" class="chip" data-q="tomato late blight">tomato late blight</button>
+    <button type="button" class="chip" data-q="fertilizer tips">fertilizer tips</button>
+  </div>
+  <form class="chat-input-row" id="chatForm">
+    <input type="text" id="chatInput" placeholder="e.g. how do I cure apple scab?" autocomplete="off">
+    <button type="submit" aria-label="Send">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+    </button>
+  </form>
+</div>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leafline — Field diagnosis for plants</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="wrap">
+  <header class="site">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 30 30" fill="none">
+        <path d="M15 26C15 26 6 21.5 6 12.5C6 7 10 4 15 4C20 4 24 7 24 12.5C24 21.5 15 26 15 26Z" stroke="#7CB35F" stroke-width="1.4"/>
+        <path d="M15 26V9" stroke="#7CB35F" stroke-width="1.4"/>
+      </svg>
+      <span class="brand-name">Leafline</span>
+      <span class="brand-tag">Field Diagnosis</span>
+    </div>
+    <nav class="site-nav">15-species index · v1</nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <div class="eyebrow">Field Index</div>
+      <h1 class="headline">Read a leaf<br>like a <em>field botanist.</em></h1>
+      <p class="sub">Upload or photograph a leaf and Leafline matches it against a trained index of common crops and regional trees — with cause, cure, and a confidence reading, in seconds.</p>
+
+      <ul class="catalog">
+        <li><span class="num">01</span><span class="sp">Apple <span class="latin">Malus domestica</span></span></li>
+        <li><span class="num">02</span><span class="sp">Corn (maize) <span class="latin">Zea mays</span></span></li>
+        <li><span class="num">03</span><span class="sp">Strawberry <span class="latin">Fragaria</span></span></li>
+        <li><span class="num">04</span><span class="sp">Tomato <span class="latin">Solanum lycopersicum</span></span></li>
+        <li><span class="num">05</span><span class="sp">Ashoka <span class="latin">Saraca asoca</span></span></li>
+        <li><span class="num">06</span><span class="sp">Peepal <span class="latin">Ficus religiosa</span></span></li>
+        <li><span class="num">07</span><span class="sp">Umbar <span class="latin">Ficus racemosa</span></span></li>
+      </ul>
+      <div class="catalog-note">15 trained conditions across 7 species · MobileNetV2</div>
+    </div>
+
+    <div class="specimen">
+      <span class="tick-tl"></span><span class="tick-tr"></span><span class="tick-bl"></span><span class="tick-br"></span>
+      <div class="specimen-label">Specimen — upload for diagnosis</div>
+
+      {% if error %}
+      <div class="error-note" style="display:block; margin-bottom:14px;">{{ error }}</div>
+      {% endif %}
+
+      <form id="uploadForm" method="POST" action="/" enctype="multipart/form-data">
+        <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload a leaf photo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#5C6B54" stroke-width="1.3"><path d="M12 16V4M12 4L7 9M12 4l5 5"/><path d="M4 16v3a2 2 0 002 2h12a2 2 0 002-2v-3"/></svg>
+          <div class="dz-title">Drop a leaf photo here</div>
+          <div class="dz-sub">or click to browse · JPG, PNG up to 16MB</div>
+          <div class="dz-or">— or —</div>
+          <button type="button" class="btn ghost" id="cameraOpenBtn">Use camera</button>
+        </div>
+
+        <div id="previewWrap" class="preview-wrap">
+          <div class="scan-line"></div>
+          <img id="previewImg" alt="Selected leaf preview">
+          <div class="scan-caption">
+            <span id="fileMeta"></span>
+            <span>Ready to diagnose</span>
+          </div>
+          <button type="button" class="clear-btn" id="clearBtn" aria-label="Remove image">✕</button>
+        </div>
+
+        <input type="file" id="fileInput" name="file" accept="image/*" hidden>
+        <input type="hidden" id="imageDataField" name="image_data">
+
+        <div id="errorNote" class="error-note" style="display:none;"></div>
+
+        <div class="actions-row">
+          <button type="submit" id="submitBtn" class="btn primary" disabled>Diagnose leaf</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <footer class="site">
+    <span>Leafline · field diagnosis tool</span>
+    <span>Not a substitute for a licensed agronomist</span>
+  </footer>
+</div>
+
+<!-- Camera modal -->
+<div class="camera-modal" id="cameraModal">
+  <div class="camera-box">
+    <video id="cameraVideo" autoplay playsinline></video>
+    <canvas id="cameraCanvas" style="display:none;"></canvas>
+    <div class="camera-actions">
+      <button type="button" class="btn ghost" id="cameraCancelBtn">Cancel</button>
+      <button type="button" class="btn primary" id="cameraShotBtn">Capture</button>
+    </div>
+  </div>
+</div>
+
+{% include "chat_widget.html" %}
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
